@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Field notes on medicine, research, bioinformatics, and security by Andrew Jenkins.">
+    <meta name="author" content="Andrew Jenkins">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+    <title>Field Notes — Andrew Jenkins</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link href="../css/style.css" rel="stylesheet">
+  </head>
+
+  <body>
+
+    <nav class="nav">
+      <div class="container">
+        <a href="../index.html#top" class="brand">whoami<span class="accent">.</span>aj<span class="cursor"></span></a>
+        <div class="nav-links">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#focus">Focus</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#timeline">Timeline</a>
+          <a href="index.html" class="active">Blog</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <a class="btn btn-primary" href="../files/Resume (2021).pdf" target="_blank" rel="noopener">Resume ↓</a>
+        <button class="nav-toggle" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <header class="post-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html">← back home</a>
+        <div class="eyebrow"><span class="idx">// LOG</span> FIELD NOTES</div>
+        <h1>Research notes, pipelines, and the occasional write-up.</h1>
+        <p style="max-width:600px;">Long-form thinking on medicine, computational biology, and security — written as I learn, not after I've mastered it.</p>
+      </div>
+    </header>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="blog-grid">
+          <!-- EDIT: add a card per post, newest first -->
+          <a class="post-card reveal" href="why-medicine-and-code.html">
+            <div class="post-meta"><span>2026-08-10</span><span>·</span><span>essay</span></div>
+            <h3>Why I'm Building at the Intersection of Medicine and Code</h3>
+            <p>On why clinical reasoning and debugging feel like the same skill, and why that matters for the future of diagnostics.</p>
+            <span class="read-more">Read more →</span>
+          </a>
+          <a class="post-card reveal" href="reproducible-bioinformatics-pipeline.html">
+            <div class="post-meta"><span>2026-07-22</span><span>·</span><span>bioinformatics</span></div>
+            <h3>Setting Up a Reproducible Bioinformatics Pipeline</h3>
+            <p>Snakemake, Docker, and conda-lock: a practical setup for pipelines that run the same way on any machine.</p>
+            <span class="read-more">Read more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© <span data-year>2026</span> Andrew Jenkins · built with vanilla HTML/CSS/JS · <a href="../files/Resume (2021).pdf" target="_blank" rel="noopener">résumé</a></p>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

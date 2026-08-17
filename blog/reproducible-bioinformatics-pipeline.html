@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A practical setup for bioinformatics pipelines that run the same way on any machine.">
+    <meta name="author" content="Andrew Jenkins">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+    <title>Setting Up a Reproducible Bioinformatics Pipeline — Andrew Jenkins</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link href="../css/style.css" rel="stylesheet">
+  </head>
+
+  <body>
+
+    <nav class="nav">
+      <div class="container">
+        <a href="../index.html#top" class="brand">whoami<span class="accent">.</span>aj<span class="cursor"></span></a>
+        <div class="nav-links">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#focus">Focus</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#timeline">Timeline</a>
+          <a href="index.html" class="active">Blog</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <a class="btn btn-primary" href="../files/Resume (2021).pdf" target="_blank" rel="noopener">Resume ↓</a>
+        <button class="nav-toggle" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <header class="post-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← all posts</a>
+        <div class="post-meta"><span>2026-07-22</span><span>·</span><span>bioinformatics</span><span>·</span><span>8 min read</span></div>
+        <h1>Setting Up a Reproducible Bioinformatics Pipeline</h1>
+      </div>
+    </header>
+
+    <article class="prose">
+      <!-- EDIT: placeholder technical post — swap in your real pipeline details -->
+      <p>"It worked on my machine" is a bad sentence anywhere in software. In bioinformatics, where a pipeline might run once a year on a dataset that took months to collect, it's worse — the machine it worked on may not exist anymore by the time someone tries to reproduce the result. Here's the setup I've settled on for small research-group pipelines: Snakemake for orchestration, Docker for the runtime environment, and conda-lock for exact dependency pinning.</p>
+
+      <h2>Why not just a shell script</h2>
+      <p>A shell script works until you need to re-run only the steps affected by a changed input file, or parallelize across samples, or hand the pipeline to a labmate who has to reason about what actually happens by reading every line. A workflow manager gives you dependency-aware re-runs and a declarative description of the pipeline's shape for free.</p>
+
+      <h2>The rule graph</h2>
+      <p>Snakemake pipelines are built from rules — each one a small unit that says "given this input, produce this output, using this command." A minimal alignment rule looks like this:</p>
+
+      <pre><code>rule align_reads:
+    input:
+        r1 = "data/{sample}_R1.fastq.gz",
+        r2 = "data/{sample}_R2.fastq.gz",
+        ref = "reference/genome.fa"
+    output:
+        bam = "results/{sample}.sorted.bam"
+    threads: 8
+    shell:
+        """
+        bwa mem -t {threads} {input.ref} {input.r1} {input.r2} \
+            | samtools sort -@ {threads} -o {output.bam} -
+        samtools index {output.bam}
+        """</code></pre>
+
+      <p>The <code>{sample}</code> wildcard means this single rule handles every sample in the cohort — Snakemake figures out the dependency graph and parallelizes what it can.</p>
+
+      <h2>Pinning the environment</h2>
+      <p>Reproducibility fails most often at the dependency layer: a tool gets a point release, a default flag changes, and results shift in a way nobody notices until someone tries to replicate them. <code>conda-lock</code> generates a fully resolved, hash-pinned environment file from a human-readable spec, so the exact same package versions get installed every time:</p>
+
+      <pre><code>conda-lock -f environment.yml -p linux-64
+conda-lock install --name pipeline-env conda-lock.yml</code></pre>
+
+      <p>Wrapping the whole thing in a Docker image pins the layer below that — the OS libraries conda itself depends on — so the pipeline behaves identically on a lab workstation, a lab member's laptop, or an HPC cluster node.</p>
+
+      <h2>What this buys you</h2>
+      <ul>
+        <li>Re-running the pipeline after a single new sample only recomputes what changed.</li>
+        <li>A reviewer — or your future self — can reconstruct the exact environment from the lockfile, no guessing about tool versions.</li>
+        <li>Onboarding a new collaborator is <code>docker run</code> plus a data path, not a week of "have you tried reinstalling samtools."</li>
+      </ul>
+
+      <p>None of this is exotic — it's standard practice in software engineering, applied to a field that's still catching up. The gap between "it worked on my machine" and "it works on any machine" is mostly a matter of writing down what "my machine" actually was.</p>
+    </article>
+
+    <footer>
+      <div class="container">
+        <p>© <span data-year>2026</span> Andrew Jenkins · built with vanilla HTML/CSS/JS · <a href="../files/Resume (2021).pdf" target="_blank" rel="noopener">résumé</a></p>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

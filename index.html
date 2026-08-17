@@ -2,217 +2,380 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">	
-    <!-- OPTIONAL: description -->
-    <meta name="description" content="">
-    <!-- OPTIONAL: author -->
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="favicon.ico">
-    <link rel="apple-touch-icon" href="icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Andrew Jenkins — premedical student working across clinical medicine, translational research, bioinformatics, and security.">
+    <meta name="author" content="Andrew Jenkins">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
-		<!-- EDIT: title -->
-    <title>My Awesome Resume</title>
+    <title>Andrew Jenkins — Medicine × Research × Bioinformatics × Security</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Link the main.css stylesheet -->
-    <link href="css/main.css" rel="stylesheet">
-    
-    <!-- OPTIONAL: Google Fonts (don't forget to edit main.css also) -->
-
-    <link href='//fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic' rel='stylesheet' type='text/css'>
-    <link href='//fonts.googleapis.com/css?family=Raleway:400,300,700' rel='stylesheet' type='text/css'>
-
-
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="js/html5shiv.js"></script>
-      <script src="js/respond.min.js"></script>
-    <![endif]-->
+    <link href="css/style.css" rel="stylesheet">
   </head>
 
   <body>
-	
-	<div id="header" class="header">
-		<div class="container">
-			<div class="row centered">
-				<div class="col-lg-12">
-					<!-- EDIT: name -->
-					<h1>Andrew Jenkins</h1>
-					<!-- EDIT: title | email -->
-					<h3>Premedical Student | <a href="mailto:jenkinsandrew2319@gmail.com" target="_blank">jenkinsandrew2319@gmail.com</a></h3>
-				</div><!--/.col-lg-12 -->
-			</div><!--/.row -->
-		</div><!--/.container -->
-	</div><!--/.header -->
-	
 
-	<section id="about" name="about"></section>
-	<div class="about">
-		<div class="container">
-			<div class="row">
-				
-				<div class="col-lg-2 col-lg-offset-1">
-					<h5>ABOUT</h5>
-				</div>
-				<div class="col-lg-6">
-					<!-- EDIT: about -->
-					<p>This is a short description of who you are. Keep it to about 3 sentences and make sure to highlight the key points about you. What makes you stand out as an applicant?</p>
-				</div>
-				<div class="col-lg-3">
-					<!-- EDIT: download link -->
-					<p><a href="files/Resume (2021).pdf" target="_blank"><sm>DOWNLOAD MY PDF RESUME</sm></a></p>
-				</div>
-				
-			</div><!--/.row -->
-		</div><!--/.container -->
-	</div><!--/ #intro -->
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="container">
+        <a href="#top" class="brand">whoami<span class="accent">.</span>aj<span class="cursor"></span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#focus">Focus</a>
+          <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#blog">Blog</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <!-- EDIT: resume filename if you replace files/Resume (2021).pdf -->
+        <a class="btn btn-primary" href="files/Resume (2021).pdf" target="_blank" rel="noopener">Resume ↓</a>
+        <button class="nav-toggle" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
 
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="prompt mono" data-type='["whoami --verbose", "grep -r \"medicine\" ./interests", "python3 diagnose.py --patient=curiosity"]'></div>
+          <!-- EDIT: name -->
+          <h1>Andrew Jenkins<br><span class="grad">builds at the edge of medicine &amp; code.</span></h1>
+          <!-- EDIT: lede — 2-3 sentences on who you are and what you're chasing -->
+          <p class="lede">Premedical student working across clinical research, computational biology, and security. I like problems that don't fit neatly in one department — reading a genome the way you'd read a stack trace, and a differential diagnosis the way you'd read a threat model.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn" href="#blog">Read the Blog</a>
+          </div>
+          <div class="hero-tags">
+            <span class="chip">Clinical Research</span>
+            <span class="chip">Bioinformatics</span>
+            <span class="chip">Genomics</span>
+            <span class="chip">CTF / Security</span>
+            <span class="chip">Python · R</span>
+          </div>
+        </div>
 
-	<section id="resume" name="resume"></section>
-	<!-- EDUCATION SECTION -->
-	<div class="container desc">
-		<div class="row">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="title">bio.json</span>
+          </div>
+          <div class="terminal-body">
+<span class="c">$</span> <span class="fn">cat</span> bio.json<br>
+{<br>
+&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"Andrew Jenkins"</span>,<br>
+&nbsp;&nbsp;<span class="k">"role"</span>: <span class="s">"Premedical Student"</span>,<br>
+&nbsp;&nbsp;<span class="k">"focus"</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"clinical medicine"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"translational research"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"bioinformatics"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"applied security"</span><br>
+&nbsp;&nbsp;],<br>
+&nbsp;&nbsp;<span class="k">"currently"</span>: <span class="s">"compiling knowledge..."</span>,<br>
+&nbsp;&nbsp;<span class="k">"status"</span>: <span class="s">"open to collaborate"</span><br>
+}
+          </div>
+        </div>
+      </div>
 
-				<div class="col-lg-2 col-lg-offset-1">
-					<h5>EDUCATION</h5>
-				</div>
-				<!-- EDIT: education line 1 -->
-				<div class="col-lg-6">
-					<p><t>Bachelor of Awesomeness</t><br/>
-						University of Maryland
-						<!--<br/><i>Extra info here</i>-->
-					</p>
-				</div>
-				<div class="col-lg-3">
-					<p><sm>Expected SPRING 2015</sm><br/>
-					<imp><sm>IN PROGRESS</sm></imp>
-					</p>
-				</div>
-	
-				<!-- EDIT: education line 2 -->
-				<div class="col-lg-6 col-lg-offset-3">
-					<p><t>Associate of Degrees </t><br/>
-						 Lil 'ol College
-						<!--<br/><i>Extra info here</i>-->
-					</p>
-				</div>
-				<div class="col-lg-3">
-					<p><sm>JUNE 2012</sm></p>
-				</div>
-	
-		</div><!--/.row -->
-		<br>
-		<hr>
-	</div><!--/.container -->
-	
-	<!-- WORK SECTION -->
-	<div class="container desc">
-		<div class="row">
+      <svg class="pulse-divider" viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <polyline points="0,30 260,30 300,10 330,50 360,30 420,30 450,15 470,45 500,30 1200,30" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </header>
 
-				<div class="col-lg-2 col-lg-offset-1">
-					<h5>WORK</h5>
-				</div>
-				<!-- EDIT: work line 1 -->
-				<div class="col-lg-6">
-					<p class="tight"><t>Position </t><br/>
-						Thatone Corp. <br/>
-					</p>
-					<p><more>Here's where you put a description of the position you held. Responsibilities, accomplishments - the same as you would do on a standard paper resume, but this will be online and look cooler.</more></p>
-				</div>
-				<div class="col-lg-3">
-					<p><sm>AUGUST 2012 - CURRENT <br />
-					CITY, STATE, COUNTRY</sm></p>
-				</div>
-				
-				<!-- EDIT: work line 2-->
-				<div class="col-lg-6 col-lg-offset-3">
-					<p class="tight"><t>Previous Position</t><br/>
-						Another Organization Ltd. <br/>
-					</p>
-					<p><more>You worked at another job! Great! Describe what you did there, include those responsibilities and accomplishments again.</more></p>
-				</div>
-				<div class="col-lg-3">
-					<p><sm>JUNE 2010 - JULY 2012 <br />
-					GOTHAM CITY, USA</sm></p>
-				</div>
-		</div><!--/.row -->
-		<br>
-		<hr>
-	</div><!--/.container -->
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="idx">// 01</span> ABOUT</div>
+          <h2>Reading systems, biological and otherwise.</h2>
+          <!-- EDIT: expand your bio here — background, what drew you to medicine + CS/security, what you're working toward -->
+          <p>I'm a premedical student who came to medicine through the side door of research and computing. Before clinical rotations, I spent time in the lab pulling apart datasets, and off-hours poking at systems the way you'd poke at a patient history — looking for the thing that doesn't fit.</p>
+          <p>That combination shapes how I work: comfortable with primary literature and with a terminal, equally at home writing a pipeline as reading a paper. I'm drawn to problems where clinical intuition and computational rigor have to meet — genomic medicine, diagnostic tooling, and the security of the systems healthcare increasingly runs on.</p>
+          <a href="#contact" class="btn">Get in touch →</a>
+        </div>
+        <div class="reveal">
+          <div class="stats">
+            <div class="stat">
+              <!-- EDIT: stat -->
+              <div class="num">3+</div>
+              <div class="label">Years in Research</div>
+            </div>
+            <div class="stat">
+              <!-- EDIT: stat -->
+              <div class="num">5</div>
+              <div class="label">Projects Shipped</div>
+            </div>
+            <div class="stat">
+              <!-- EDIT: stat -->
+              <div class="num">2</div>
+              <div class="label">Publications / Posters</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- FOCUS AREAS -->
+    <section class="section" id="focus">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="idx">// 02</span> FOCUS AREAS</div>
+          <h2>Four disciplines, one way of thinking.</h2>
+          <p>Each pulls from the others — a differential diagnosis is a debugging process, and a genome is just a very long log file.</p>
+        </div>
 
-	<!-- AWARDS SECTION -->
-	<div class="container desc">
-		<div class="row">
-				<div class="col-lg-2 col-lg-offset-1">
-					<h5>AWARDS</h5>
-				</div>
+        <div class="focus-grid">
+          <div class="card card--medicine reveal">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg>
+            </div>
+            <h3>Medicine</h3>
+            <!-- EDIT: describe your clinical interests / experience -->
+            <p>Clinical exposure through shadowing and volunteering, with a growing interest in diagnostics and genomic medicine.</p>
+            <div class="tag-row"><span class="tag">Clinical</span><span class="tag">Diagnostics</span></div>
+          </div>
 
-				<!-- EDIT: awards line 1-->
-				<div class="col-lg-6">
-					<p><t>Best Smile Award</t><br/>
-						Award-giving organization<br/>
-					</p>
-				</div>
-				<div class="col-lg-3">
-					<p><sm>NOVEMBER 2013</sm></p>
-				</div>
-	
-				<!-- EDIT: awards line 2-->
-				<div class="col-lg-6 col-lg-offset-3">
-					<p class="tight"><t>Another award</t><br/>
-						Awards Site
-					</p>
-					<p><more>This award has a description. You won it eating pie. Or probably doing something more job-related. Maybe you won't even keep this section - you'll replace it with Skills or something else!</more></p>
-				</div>
-				<div class="col-lg-3">
-					<p><sm>2013</sm></p>
-				</div>
-		
-		</div><!--/.row -->
-		<br>
-	</div><!--/.container -->
-	
+          <div class="card card--research reveal">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </div>
+            <h3>Research</h3>
+            <!-- EDIT: describe your lab / research experience -->
+            <p>Bench and computational research experience, from wet-lab assays to statistical analysis of clinical datasets.</p>
+            <div class="tag-row"><span class="tag">Wet Lab</span><span class="tag">Biostatistics</span></div>
+          </div>
 
-	<section id="contact" name="contact"></section>
-	<!--FOOTER DESCRIPTION -->
-	<div id="footwrap" class="footer">
-		<div class="container">
-			<div class="row">
-			
-				<div class="col-lg-2 col-lg-offset-1">
-					<h5>CONTACT</h5>
-				</div>
-				<!-- EDIT: email -->
-				<div class="col-lg-6">
-					<p><t>Email</t><br/>
-						<a href="mailto:jenkinsandrew2319@gmail.com" target="_blank" class="mail">jenkinsandrew2319@gmail.com</a> <br/>
-					</p>
-					<!-- EDIT: address -->
-					<p><t>Address</t><br/>
-						652 Wymount Terrace <br/>
-						Provo, UT 84604 <br/>
-						United States of America<br/>
-					</p>
-					<!-- EDIT: phone number -->
-					<p><t>Phone</t><br/>
-						<a href="tel:509-844-5863" class="tel">(509) 844-5863</a> <br/>
-					</p>
-				</div>
-				<div class="col-lg-3">
-					<p>SOCIAL LINKS</p>
-					<p>
-						<!-- EDIT: Social Links. Replace # with your URL for each -->
-						<a href="#" target="_blank"><i class="icon-facebook"></i></a>
-						<a href="#" target="_blank"><i class="icon-linkedin"></i></a>
-						<a href="#" target="_blank"><i class="icon-github"></i></a>
-					</p>
-				</div>
-			</div><!--/.row -->
-		</div><!--/.container -->
-	</div><!--/ #footer -->
+          <div class="card card--bioinfo reveal">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3c4 3 4 6 0 9s-4 6 0 9M18 3c-4 3-4 6 0 9s4 6 0 9" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Bioinformatics</h3>
+            <!-- EDIT: describe your computational biology work -->
+            <p>Building pipelines for genomic and clinical data — sequence analysis, variant calling, and reproducible workflows.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">Genomics</span></div>
+          </div>
+
+          <div class="card card--security reveal">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Security</h3>
+            <!-- EDIT: describe your CTF / infosec interests -->
+            <p>CTF competitions and independent research into how the systems healthcare depends on can fail — and how to harden them.</p>
+            <div class="tag-row"><span class="tag">CTF</span><span class="tag">AppSec</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="idx">// 03</span> PROJECTS</div>
+          <h2>Selected work.</h2>
+          <p>A mix of research tooling, clinical-adjacent software, and security write-ups.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- EDIT: replace with real projects -->
+          <div class="project-card reveal">
+            <div class="project-top">
+              <h3>Variant Annotation Pipeline</h3>
+              <span class="project-status active">active</span>
+            </div>
+            <p>A Snakemake pipeline for annotating and filtering VCFs from short-read sequencing, built for reproducibility across a small research group.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">Snakemake</span><span class="tag">Genomics</span></div>
+            <div class="project-links">
+              <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg> Source</a>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-top">
+              <h3>Clinical Trial Screener</h3>
+              <span class="project-status research">research</span>
+            </div>
+            <p>A tool that matches patient eligibility criteria against ClinicalTrials.gov listings to speed up trial recruitment screening.</p>
+            <div class="tag-row"><span class="tag">R</span><span class="tag">Shiny</span><span class="tag">Clinical Data</span></div>
+            <div class="project-links">
+              <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg> Source</a>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-top">
+              <h3>HL7/FHIR Fuzzing Toolkit</h3>
+              <span class="project-status active">active</span>
+            </div>
+            <p>A small fuzzing harness for exercising FHIR API endpoints to surface malformed-input handling issues in test EHR sandboxes.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">Security</span><span class="tag">FHIR</span></div>
+            <div class="project-links">
+              <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg> Source</a>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-top">
+              <h3>CTF Write-ups</h3>
+              <span class="project-status archived">ongoing log</span>
+            </div>
+            <p>Write-ups from CTF competitions — mostly web, crypto, and forensics categories — documented for my own reference and for beginners.</p>
+            <div class="tag-row"><span class="tag">CTF</span><span class="tag">Web</span><span class="tag">Crypto</span></div>
+            <div class="project-links">
+              <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg> Source</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH / PUBLICATIONS -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="idx">// 04</span> RESEARCH</div>
+          <h2>Publications &amp; presentations.</h2>
+        </div>
+
+        <div class="pub-list">
+          <!-- EDIT: replace with real publications/posters -->
+          <div class="pub reveal">
+            <div class="year mono">2025</div>
+            <div>
+              <h3>Title of poster or paper goes here</h3>
+              <div class="venue mono">Undergraduate Research Symposium</div>
+              <p>One or two sentences describing the study, your role, and the key finding.</p>
+            </div>
+          </div>
+          <div class="pub reveal">
+            <div class="year mono">2024</div>
+            <div>
+              <h3>Title of second poster or paper</h3>
+              <div class="venue mono">Lab Name, Department of ___</div>
+              <p>One or two sentences describing the study, your role, and the key finding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE (Education & Experience) -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="idx">// 05</span> TIMELINE</div>
+          <h2>Education &amp; experience.</h2>
+        </div>
+
+        <div class="timeline">
+          <!-- EDIT: replace with real education/experience entries -->
+          <div class="timeline-item reveal">
+            <div class="when">Expected 2027</div>
+            <h3>B.S. in Biology (or your major)</h3>
+            <div class="org">Your University</div>
+            <p>Relevant coursework, honors, or focus area. Mention research thesis or capstone if applicable.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="when">2024 — Present</div>
+            <h3>Research Assistant</h3>
+            <div class="org">Lab / Department Name</div>
+            <p>What you study, methods you use, and any output (posters, papers, tools).</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="when">2023 — Present</div>
+            <h3>Clinical Volunteer</h3>
+            <div class="org">Hospital / Clinic Name</div>
+            <p>Hours, department, and what the experience taught you about patient care.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="when">2022</div>
+            <h3>Started competing in CTFs</h3>
+            <div class="org">Independent / Team Name</div>
+            <p>How you got into security, categories you focus on, notable results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG PREVIEW -->
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="idx">// 06</span> FIELD NOTES</div>
+          <h2>From the blog.</h2>
+          <p>Notes on research, bioinformatics workflows, and security — written as I learn them.</p>
+        </div>
+
+        <div class="blog-grid">
+          <a class="post-card reveal" href="blog/why-medicine-and-code.html">
+            <div class="post-meta"><span>2026-08-10</span><span>·</span><span>essay</span></div>
+            <h3>Why I'm Building at the Intersection of Medicine and Code</h3>
+            <p>On why clinical reasoning and debugging feel like the same skill, and why that matters for the future of diagnostics.</p>
+            <span class="read-more">Read more →</span>
+          </a>
+          <a class="post-card reveal" href="blog/reproducible-bioinformatics-pipeline.html">
+            <div class="post-meta"><span>2026-07-22</span><span>·</span><span>bioinformatics</span></div>
+            <h3>Setting Up a Reproducible Bioinformatics Pipeline</h3>
+            <p>Snakemake, Docker, and conda-lock: a practical setup for pipelines that run the same way on any machine.</p>
+            <span class="read-more">Read more →</span>
+          </a>
+          <a class="post-card reveal" href="blog/index.html">
+            <div class="post-meta"><span>ongoing</span><span>·</span><span>archive</span></div>
+            <h3>All Posts</h3>
+            <p>Browse the full archive — research notes, CTF write-ups, and long-form essays.</p>
+            <span class="read-more">View archive →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" style="border-bottom:none;">
+      <div class="container contact-grid">
+        <div class="contact-block reveal">
+          <div class="eyebrow"><span class="idx">// 07</span> CONTACT</div>
+          <h2>Let's talk research, medicine, or a good CTF.</h2>
+          <a class="contact-email" href="mailto:jenkinsandrew2319@gmail.com">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+            jenkinsandrew2319@gmail.com
+          </a>
+          <div class="social-row">
+            <!-- EDIT: replace # with your real profile URLs -->
+            <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+            </a>
+            <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.75h4V23h-4V8.75zM8.5 8.75h3.83v1.95h.05c.53-1 1.85-2.05 3.8-2.05 4.07 0 4.82 2.68 4.82 6.16V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.48V23h-4V8.75z"/></svg>
+            </a>
+            <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="ORCID">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM7.9 6.5c.6 0 1.05.47 1.05 1.05 0 .58-.46 1.05-1.05 1.05-.58 0-1.05-.47-1.05-1.05 0-.58.47-1.05 1.05-1.05zM7.05 9.5h1.7v9.1h-1.7V9.5zm3.9 0h3.4c3.25 0 4.7 2.32 4.7 4.55 0 2.44-1.9 4.55-4.7 4.55h-3.4V9.5zm1.7 1.5v6.1h1.6c2.25 0 3.1-1.65 3.1-3.05 0-1.65-1.02-3.05-3.15-3.05h-1.55z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="terminal reveal">
+          <div class="terminal-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">contact.sh</span></div>
+          <div class="terminal-body">
+<span class="c">$</span> <span class="fn">./reach_out.sh</span> --subject <span class="s">"research | opportunity | just saying hi"</span><br>
+<span class="c">&gt;</span> message sent. avg. response time: <span class="k">~48h</span><br>
+<span class="c">&gt;</span> status: <span class="k">open to collaborate</span>_
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© <span data-year>2026</span> Andrew Jenkins · built with vanilla HTML/CSS/JS · <a href="files/Resume (2021).pdf" target="_blank" rel="noopener">résumé</a></p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
   </body>
 </html>

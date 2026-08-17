@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="On why clinical reasoning and debugging feel like the same skill.">
+    <meta name="author" content="Andrew Jenkins">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+    <title>Why I'm Building at the Intersection of Medicine and Code — Andrew Jenkins</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link href="../css/style.css" rel="stylesheet">
+  </head>
+
+  <body>
+
+    <nav class="nav">
+      <div class="container">
+        <a href="../index.html#top" class="brand">whoami<span class="accent">.</span>aj<span class="cursor"></span></a>
+        <div class="nav-links">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#focus">Focus</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#timeline">Timeline</a>
+          <a href="index.html" class="active">Blog</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <a class="btn btn-primary" href="../files/Resume (2021).pdf" target="_blank" rel="noopener">Resume ↓</a>
+        <button class="nav-toggle" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <header class="post-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← all posts</a>
+        <div class="post-meta"><span>2026-08-10</span><span>·</span><span>essay</span><span>·</span><span>6 min read</span></div>
+        <h1>Why I'm Building at the Intersection of Medicine and Code</h1>
+      </div>
+    </header>
+
+    <article class="prose">
+      <!-- EDIT: this is placeholder essay content — replace with your own writing -->
+      <p>The first time I noticed the overlap, I wasn't looking for it. I was debugging a data pipeline at 1 a.m., staring at a stack trace, trying to work backward from a symptom — a malformed output file — to a cause buried three function calls deep. It struck me how much the process resembled something I'd read about earlier that day in a clinical reasoning textbook: start from the presenting complaint, narrow the differential, order the test that will eliminate the most possibilities at once.</p>
+
+      <p>Both are exercises in inference under uncertainty. Both reward the same instinct: don't chase the loudest symptom, chase the one that's cheapest to rule out.</p>
+
+      <h2>Two ways of reading a system</h2>
+      <p>Medicine and computing are both, at their core, about reading systems you didn't build. A physician reads a body they didn't design, shaped by genetics and history they can only partially observe. A security researcher reads a codebase they didn't write, shaped by decisions and constraints they can only partially reconstruct. In both cases, the job is to build a mental model good enough to predict behavior — and to know when that model is wrong.</p>
+
+      <p>That's part of why bioinformatics feels like home to me. It's the place where these two ways of reading collide directly: a genome is a system that has been running, mostly unsupervised, for a very long time, and the tools we use to understand it — alignment, variant calling, pathway analysis — are recognizably the same tools a systems engineer would reach for.</p>
+
+      <blockquote>A differential diagnosis is a debugging process with worse observability and higher stakes.</blockquote>
+
+      <h2>What security adds</h2>
+      <p>The security side of this isn't a hobby bolted onto the medical one — it's load-bearing. Healthcare runs on software now: EHRs, connected devices, genomic pipelines that feed directly into clinical decisions. Systems that handle that much sensitive data, with that much downstream consequence, deserve the same adversarial scrutiny we'd give a bank. Spending time thinking like an attacker — in CTFs, in reading disclosed vulnerabilities, in poking at test systems — has made me a better builder everywhere else, medicine included.</p>
+
+      <h2>Where this is going</h2>
+      <p>I don't think the answer is "become a doctor who can also code," treated as two separate skill sets stacked on top of each other. I think the more interesting version is letting each discipline change how you approach the other — bringing a clinician's comfort with uncertainty into how you read data, and an engineer's insistence on reproducibility into how you think about evidence.</p>
+
+      <p>This blog is mostly going to be notes from that process: pipelines I've built, papers that changed how I think, write-ups from CTFs, and the occasional essay like this one. If any of it is useful to you, or you're working on something similar, <a href="../index.html#contact">I'd like to hear about it</a>.</p>
+    </article>
+
+    <footer>
+      <div class="container">
+        <p>© <span data-year>2026</span> Andrew Jenkins · built with vanilla HTML/CSS/JS · <a href="../files/Resume (2021).pdf" target="_blank" rel="noopener">résumé</a></p>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
